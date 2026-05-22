@@ -69,3 +69,55 @@ tmux ls
 - Agent Zero can run commands in your local terminal
 - Work with local repos without cloning into Docker
 - Auto-starts on login, runs in background
+
+## OmniRoute Setup (Optional)
+
+OmniRoute is an OpenAI-compatible proxy that can be used with Agent Zero.
+
+### Installation
+
+```bash
+npm install -g omniroute
+```
+
+### Configuration
+
+OmniRoute stores its configuration at `~/.omniroute/` including:
+- `.env` - environment settings
+- `storage.sqlite` - main database
+- `call_logs/` - call logging
+- `db_backups/` - database backups
+- `server/` - server configuration
+
+Configuration persists automatically across reboots.
+
+### Auto-start on login
+
+Add to `~/.bashrc`:
+```bash
+# Auto-start OmniRoute if not already running
+if ! pgrep -f "omniroute" > /dev/null; then
+    nohup omniroute > ~/.omniroute/omniroute.log 2>&1 &
+fi
+```
+
+Apply changes:
+```bash
+source ~/.bashrc
+```
+
+### Manual control
+
+```bash
+# Check if running
+pgrep -f omniroute
+
+# Stop OmniRoute
+pkill -f omniroute
+
+# Start manually
+omniroute
+
+# View logs
+tail -f ~/.omniroute/omniroute.log
+```
